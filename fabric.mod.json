@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "crimsonring",
+  "version": "${version}",
+  "name": "Anillo Carmesí",
+  "description": "Un anillo negro con grietas rojas que invoca una armadura medieval y una espada, inspirado en el Amuleto de Merlín.",
+  "authors": ["Tú"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.crimsonring.CrimsonRing"],
+    "client": ["com.crimsonring.client.CrimsonRingClient"]
+  },
+  "mixins": [
+    { "config": "crimsonring.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

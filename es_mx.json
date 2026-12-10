@@ -1,0 +1,15 @@
+{
+  "item.crimsonring.crimson_ring": "Anillo Carmesí",
+  "item.crimsonring.crimson_helmet": "Yelmo Carmesí",
+  "item.crimsonring.crimson_chestplate": "Coraza Carmesí",
+  "item.crimsonring.crimson_leggings": "Grebas Carmesí",
+  "item.crimsonring.crimson_boots": "Botas Carmesí",
+  "item.crimsonring.crimson_sword": "Espada Carmesí",
+  "itemGroup.crimsonring": "Anillo Carmesí",
+  "key.crimsonring.armor": "Activar / desactivar armadura",
+  "key.crimsonring.sword": "Invocar / guardar espada",
+  "category.crimsonring": "Anillo Carmesí",
+  "message.crimsonring.no_ring": "Necesitas el Anillo Carmesí en tu inventario.",
+  "message.crimsonring.need_armor": "Activa primero la armadura.",
+  "message.crimsonring.inventory_full": "No hay espacio libre para la espada."
+}

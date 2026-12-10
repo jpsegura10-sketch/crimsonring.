@@ -1,0 +1,15 @@
+{
+  "item.crimsonring.crimson_ring": "Crimson Ring",
+  "item.crimsonring.crimson_helmet": "Crimson Helm",
+  "item.crimsonring.crimson_chestplate": "Crimson Cuirass",
+  "item.crimsonring.crimson_leggings": "Crimson Greaves",
+  "item.crimsonring.crimson_boots": "Crimson Boots",
+  "item.crimsonring.crimson_sword": "Crimson Sword",
+  "itemGroup.crimsonring": "Crimson Ring",
+  "key.crimsonring.armor": "Toggle armor",
+  "key.crimsonring.sword": "Summon / sheathe sword",
+  "category.crimsonring": "Crimson Ring",
+  "message.crimsonring.no_ring": "You need the Crimson Ring in your inventory.",
+  "message.crimsonring.need_armor": "Activate the armor first.",
+  "message.crimsonring.inventory_full": "No free slot for the sword."
+}
