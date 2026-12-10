@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.crimsonring.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BipedEntityModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
