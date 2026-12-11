@@ -1,5 +1,6 @@
 package com.crimsonring.client.render;
 
+import com.crimsonring.client.ClientAnim;
 import com.crimsonring.client.ClientState;
 import com.crimsonring.item.CrimsonSwordItem;
 import com.crimsonring.item.ModItems;
@@ -24,10 +25,10 @@ public class BackSwordFeatureRenderer
 
 	// ---------------- AJUSTES ----------------
 	private static final float OFFSET_X = 0.0f;   // izquierda/derecha
-	private static final float OFFSET_Y = 0.27f;  // más grande = más abajo
+	private static final float OFFSET_Y = 0.18f;  // más grande = más abajo
 	private static final float OFFSET_Z = 0.20f;  // distancia a la espalda
 	private static final float ROLL = 10f;        // sube/baja la inclinación (prueba -20, 0, 10, 20...)
-	private static final float SCALE = 2.4f;      // tamaño
+	private static final float SCALE = 1.5f;      // tamaño
 	// -----------------------------------------
 
 	private static final ItemStack SWORD = new ItemStack(ModItems.SWORD);
@@ -42,7 +43,8 @@ public class BackSwordFeatureRenderer
 					   float animationProgress, float headYaw, float headPitch) {
 		if (player.isInvisible() || player.isSpectator()) return;
 		if (!ClientState.swordActive(player.getUuid())) return;
-		if (player.getMainHandStack().getItem() instanceof CrimsonSwordItem) return;
+		// En la mano solo se oculta la de la espalda cuando ya salió de la vaina (tras agarrarla)
+		if (player.getMainHandStack().getItem() instanceof CrimsonSwordItem && !ClientAnim.hideHeld(player.getUuid())) return;
 		if (player.getOffHandStack().getItem() instanceof CrimsonSwordItem) return;
 
 		matrices.push();

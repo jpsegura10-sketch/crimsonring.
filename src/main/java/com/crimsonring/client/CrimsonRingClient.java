@@ -2,6 +2,7 @@ package com.crimsonring.client;
 
 import com.crimsonring.CrimsonRing;
 import com.crimsonring.client.render.BackSwordFeatureRenderer;
+import com.crimsonring.client.render.PartialArmorFeatureRenderer;
 import com.crimsonring.client.render.RingOnHandFeatureRenderer;
 import com.crimsonring.net.RingSyncPayload;
 import com.crimsonring.net.ToggleArmorPayload;
@@ -11,6 +12,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.MinecraftClient;
@@ -54,11 +56,16 @@ public class CrimsonRingClient implements ClientModInitializer {
 			ClientAnim.clear();
 		});
 
-		// Espada en la espalda
+		// Modelo del antebrazo blindado (modo sin armadura)
+		EntityModelLayerRegistry.registerModelLayer(PartialArmorFeatureRenderer.LAYER, PartialArmorFeatureRenderer::createModel);
+
+		// Espada en la espalda, anillo en la mano y antebrazo blindado
 		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
 			if (renderer instanceof PlayerEntityRenderer playerRenderer) {
 				helper.register(new BackSwordFeatureRenderer(playerRenderer));
 				helper.register(new RingOnHandFeatureRenderer(playerRenderer));
+				helper.register(new PartialArmorFeatureRenderer(playerRenderer,
+						context.getModelLoader().getModelPart(PartialArmorFeatureRenderer.LAYER)));
 			}
 		});
 

@@ -116,7 +116,7 @@ public final class RingManager {
 			saved.add(p.getEquippedStack(slot).copy());
 			p.equipStack(slot, ItemStack.EMPTY);
 		}
-		set(p, new RingData(true, false, saved));
+		set(p, new RingData(true, data(p).swordActive(), saved));
 		TRANSFORM.put(p.getUuid(), 0);
 		p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(),
 				SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 0.5f);
@@ -186,32 +186,53 @@ public final class RingManager {
 			msg(p, "message.crimsonring.no_ring");
 			return;
 		}
-		RingData d = data(p);
-		if (!d.armorActive() || TRANSFORM.containsKey(p.getUuid())) {
-			msg(p, "message.crimsonring.need_armor");
-			return;
-		}
+		if (TRANSFORM.containsKey(p.getUuid())) return;
 		if (p.getItemCooldownManager().isCoolingDown(ModItems.SWORD)) return;
 		p.getItemCooldownManager().set(ModItems.SWORD, 15);
 
+		RingData d = data(p);
+
+		// Guardar la espada (con o sin armadura)
 		if (d.swordActive()) {
 			removeSummoned(p, true, false);
-			// removeSummoned también quita armadura sobrante de la mochila; es lo deseado
 			set(p, d.withSword(false));
 			p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(),
 					SoundEvents.ITEM_ARMOR_EQUIP_CHAIN.value(), SoundCategory.PLAYERS, 1.0f, 0.6f);
 			sync(p, 3);
-		} else {
+			return;
+		}
+
+		PlayerInventory inv = p.getInventory();
+		if (d.armorActive()) {
+			// Armadura puesta: la espada aparece en la espalda y en un slot libre (no el seleccionado)
 			int slot = findFreeSlot(p);
 			if (slot < 0) {
 				msg(p, "message.crimsonring.inventory_full");
 				return;
 			}
-			p.getInventory().setStack(slot, new ItemStack(ModItems.SWORD));
+			inv.setStack(slot, new ItemStack(ModItems.SWORD));
 			set(p, d.withSword(true));
 			p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(),
 					SoundEvents.ITEM_TRIDENT_RETURN, SoundCategory.PLAYERS, 1.0f, 0.8f);
 			burst(p, 10);
+			sync(p, 2);
+		} else {
+			// Sin armadura: la espada se materializa directo en la mano, con el antebrazo blindado
+			int sel = inv.selectedSlot;
+			ItemStack current = inv.main.get(sel);
+			if (!current.isEmpty()) {
+				int free = findFreeSlot(p);
+				if (free < 0) {
+					msg(p, "message.crimsonring.inventory_full");
+					return;
+				}
+				inv.main.set(free, current);
+			}
+			inv.main.set(sel, new ItemStack(ModItems.SWORD));
+			set(p, d.withSword(true));
+			p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(),
+					SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 1.0f, 1.2f);
+			burst(p, 18);
 			sync(p, 2);
 		}
 	}
@@ -273,8 +294,12 @@ public final class RingManager {
 	private static void maintain(ServerPlayerEntity p) {
 		RingData d = data(p);
 		if (!d.armorActive()) {
-			// Sin armadura activa no puede existir ninguna pieza invocada.
-			removeSummoned(p, true, true);
+			// Sin armadura activa no puede haber piezas de armadura; la espada solo si fue invocada (modo parcial)
+			removeSummoned(p, !d.swordActive(), true);
+			if (d.swordActive() && !hasSword(p)) {
+				set(p, d.withSword(false));
+				sync(p, -1);
+			}
 			return;
 		}
 		removeSummoned(p, !d.swordActive(), false);
