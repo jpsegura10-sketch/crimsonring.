@@ -16,7 +16,7 @@ import java.util.UUID;
 /** Temporizadores de las animaciones del cliente (transformación y desenfundar espada). */
 public final class ClientAnim {
 	public static final int TRANSFORM_TICKS = 40; // debe coincidir con RingManager.TRANSFORM_TICKS
-	public static final int DRAW_TICKS = 10;
+	public static final int DRAW_TICKS = 12;
 
 	private static final Map<UUID, Integer> TRANSFORM = new HashMap<>();
 	private static final Map<UUID, Integer> DRAW = new HashMap<>();

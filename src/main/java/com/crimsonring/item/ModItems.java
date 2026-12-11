@@ -20,6 +20,9 @@ public final class ModItems {
 	public static final Item RING = register("crimson_ring",
 			new RingItem(new Item.Settings().maxCount(1).fireproof().rarity(Rarity.EPIC)));
 
+	/** Solo se usa para dibujar el anillo 3D en la mano del jugador. No está en ninguna pestaña creativa. */
+	public static final Item RING_WORN = register("ring_worn", new Item(new Item.Settings().maxCount(1)));
+
 	public static final Item HELMET = register("crimson_helmet", armor(ArmorItem.Type.HELMET));
 	public static final Item CHESTPLATE = register("crimson_chestplate", armor(ArmorItem.Type.CHESTPLATE));
 	public static final Item LEGGINGS = register("crimson_leggings", armor(ArmorItem.Type.LEGGINGS));
