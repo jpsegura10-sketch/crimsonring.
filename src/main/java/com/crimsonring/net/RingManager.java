@@ -32,7 +32,8 @@ public final class RingManager {
 
 	private static final EquipmentSlot[] ORDER = {
 			EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
-	private static final Map<UUID, Integer> TRANSFORM = new HashMap<>();
+		private static final Map<UUID, Integer> TRANSFORM = new HashMap<>();
+		private static final DustParticleEffect RED_DUST = new DustParticleEffect(DustParticleEffect.RED, 1.0f);
 
 	// ------------------------------------------------------------------ utilidades
 
@@ -88,7 +89,7 @@ public final class RingManager {
 
 	private static void burst(ServerPlayerEntity p, int count) {
 		ServerWorld w = (ServerWorld) p.getWorld();
-		w.spawnParticles(DustParticleEffect.RED, p.getX(), p.getY() + 1.0, p.getZ(), count, 0.4, 0.8, 0.4, 0.05);
+				w.spawnParticles(RED_DUST, p.getX(), p.getY() + 1.0, p.getZ(), count, 0.4, 0.8, 0.4, 0.05);
 		w.spawnParticles(ParticleTypes.LARGE_SMOKE, p.getX(), p.getY() + 1.0, p.getZ(), count / 2, 0.4, 0.8, 0.4, 0.02);
 	}
 
@@ -242,7 +243,7 @@ public final class RingManager {
 				double a = ang + k * Math.PI;
 				double x = p.getX() + Math.cos(a) * 0.9;
 				double z = p.getZ() + Math.sin(a) * 0.9;
-				w.spawnParticles(DustParticleEffect.RED, x, p.getY() + h, z, 2, 0.05, 0.05, 0.05, 0.0);
+								w.spawnParticles(RED_DUST, x, p.getY() + h, z, 2, 0.05, 0.05, 0.05, 0.0);
 				w.spawnParticles(ParticleTypes.SMOKE, x, p.getY() + h, z, 1, 0.0, 0.0, 0.0, 0.01);
 			}
 
