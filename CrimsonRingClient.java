@@ -2,7 +2,7 @@ package com.crimsonring.client;
 
 import com.crimsonring.CrimsonRing;
 import com.crimsonring.client.render.BackSwordFeatureRenderer;
-import com.crimsonring.item.ModItems;
+import com.crimsonring.client.render.RingOnHandFeatureRenderer;
 import com.crimsonring.net.RingSyncPayload;
 import com.crimsonring.net.ToggleArmorPayload;
 import com.crimsonring.net.ToggleSwordPayload;
@@ -17,8 +17,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 
@@ -60,10 +58,11 @@ public class CrimsonRingClient implements ClientModInitializer {
 		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
 			if (renderer instanceof PlayerEntityRenderer playerRenderer) {
 				helper.register(new BackSwordFeatureRenderer(playerRenderer));
+				helper.register(new RingOnHandFeatureRenderer(playerRenderer));
 			}
 		});
 
-		// Animación en pantalla: destello rojo + el anillo creciendo y pulsando
+		// Animación en pantalla: solo un destello rojo (ya no se dibuja el anillo)
 		HudRenderCallback.EVENT.register((ctx, tickCounter) -> {
 			MinecraftClient mc = MinecraftClient.getInstance();
 			if (mc.player == null) return;
@@ -77,15 +76,6 @@ public class CrimsonRingClient implements ClientModInitializer {
 
 			int alpha = (int) (pulse * 120);
 			ctx.fill(0, 0, w, h, (alpha << 24) | 0x8A0000);
-
-			float scale = 3f + pulse * 7f;
-			MatrixStack m = ctx.getMatrices();
-			m.push();
-			m.translate(w / 2f, h / 2f - 10f, 200f);
-			m.scale(scale, scale, 1f);
-			m.translate(-8f, -8f, 0f);
-			ctx.drawItem(new ItemStack(ModItems.RING), 0, 0);
-			m.pop();
 		});
 
 		CrimsonRing.LOGGER.info("Cliente de Anillo Carmesí listo.");

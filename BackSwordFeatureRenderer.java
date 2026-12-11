@@ -15,17 +15,22 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.RotationAxis;
 
-/** Dibuja la espada en la espalda mientras está invocada pero no está en la mano. */
+/**
+ * Espada cruzada en la espalda: empuñadura sobre el hombro derecho y la punta hacia la cadera izquierda.
+ * Si se ve mal en tu juego, ajusta solo las constantes de aquí abajo.
+ */
 public class BackSwordFeatureRenderer
 		extends FeatureRenderer<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> {
 
-	// ---- Ajusta estos valores a tu gusto (posición/rotación/tamaño de la espada en la espalda) ----
-	private static final float OFFSET_X = 0.0f;
-	private static final float OFFSET_Y = 0.30f;  // más alto = más cerca del cuello (en el eje del modelo, + es hacia abajo)
-	private static final float OFFSET_Z = 0.17f;  // distancia a la espalda
-	private static final float ROLL = -40f;       // inclinación diagonal
-	private static final float SCALE = 1.9f;
-	// -------------------------------------------------------------------------------------------
+	// ---------------- AJUSTES ----------------
+	private static final float OFFSET_X = 0.0f;   // izquierda/derecha
+	private static final float OFFSET_Y = 0.27f;  // más grande = más abajo
+	private static final float OFFSET_Z = 0.20f;  // distancia a la espalda
+	private static final float ROLL = 10f;        // sube/baja la inclinación (prueba -20, 0, 10, 20...)
+	private static final float SCALE = 2.4f;      // tamaño
+	// -----------------------------------------
+
+	private static final ItemStack SWORD = new ItemStack(ModItems.SWORD);
 
 	public BackSwordFeatureRenderer(FeatureRendererContext<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> context) {
 		super(context);
@@ -43,13 +48,12 @@ public class BackSwordFeatureRenderer
 		matrices.push();
 		getContextModel().body.rotate(matrices);
 		matrices.translate(OFFSET_X, OFFSET_Y, OFFSET_Z);
-		matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(180f)); // el render de entidades va invertido
-		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180f)); // que mire hacia afuera
 		matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(ROLL));
+		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180f)); // cancela el giro propio del modo FIXED
 		matrices.scale(SCALE, SCALE, SCALE);
 
 		MinecraftClient.getInstance().getItemRenderer().renderItem(
-				new ItemStack(ModItems.SWORD), ModelTransformationMode.FIXED, light, OverlayTexture.DEFAULT_UV,
+				SWORD, ModelTransformationMode.FIXED, light, OverlayTexture.DEFAULT_UV,
 				matrices, vertexConsumers, player.getWorld(), player.getId());
 		matrices.pop();
 	}

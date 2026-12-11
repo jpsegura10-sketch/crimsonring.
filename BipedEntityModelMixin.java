@@ -37,14 +37,18 @@ public abstract class BipedEntityModelMixin<T extends LivingEntity> {
 			return;
 		}
 
-		// 2) Sacar la espada de la espalda: el brazo empieza arriba/atrás y baja a la pose normal
+		// 2) Sacar la espada: la mano agarra la empuñadura sobre el hombro, se mantiene un instante
+		//    y luego baja con un tajo hasta la pose normal
 		float p = ClientAnim.drawProgress(player.getUuid());
 		if (p >= 0f && p < 1f) {
-			ModelPart arm = player.getMainArm() == Arm.RIGHT ? rightArm : leftArm;
-			float e = MathHelper.sin(p * (float) Math.PI / 2f);
-			arm.pitch = MathHelper.lerp(e, -2.9f, arm.pitch);
-			arm.yaw = MathHelper.lerp(e, 0.0f, arm.yaw);
-			arm.roll = MathHelper.lerp(e, player.getMainArm() == Arm.RIGHT ? 0.4f : -0.4f, arm.roll);
+			boolean right = player.getMainArm() == Arm.RIGHT;
+			ModelPart arm = right ? rightArm : leftArm;
+			float hold = 0.3f;
+			float q = p < hold ? 0f : (p - hold) / (1f - hold);
+			float e = MathHelper.sin(q * (float) Math.PI / 2f);
+			arm.pitch = MathHelper.lerp(e, -2.95f, arm.pitch);
+			arm.yaw = MathHelper.lerp(e, right ? -0.15f : 0.15f, arm.yaw);
+			arm.roll = MathHelper.lerp(e, right ? 0.35f : -0.35f, arm.roll);
 		}
 	}
 }

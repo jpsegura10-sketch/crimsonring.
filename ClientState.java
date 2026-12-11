@@ -13,6 +13,11 @@ public final class ClientState {
 		else STATE.put(id, new boolean[]{armor, sword});
 	}
 
+	public static boolean armorActive(UUID id) {
+		boolean[] s = STATE.get(id);
+		return s != null && s[0];
+	}
+
 	public static boolean swordActive(UUID id) {
 		boolean[] s = STATE.get(id);
 		return s != null && s[1];
