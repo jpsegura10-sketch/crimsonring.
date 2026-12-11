@@ -89,7 +89,7 @@ public final class RingManager {
 
 	private static void burst(ServerPlayerEntity p, int count) {
 		ServerWorld w = (ServerWorld) p.getWorld();
-		w.spawnParticles(DustParticleEffect.RED, p.getX(), p.getY() + 1.0, p.getZ(), count, 0.4, 0.8, 0.4, 0.05);
+		w.spawnParticles(RED_DUST, p.getX(), p.getY() + 1.0, p.getZ(), count, 0.4, 0.8, 0.4, 0.05);
 		w.spawnParticles(ParticleTypes.LARGE_SMOKE, p.getX(), p.getY() + 1.0, p.getZ(), count / 2, 0.4, 0.8, 0.4, 0.02);
 	}
 
